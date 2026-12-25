@@ -1,0 +1,41 @@
+publish:
+  provider: github
+  releaseType: draft
+
+appId: com.frostdeck.app
+productName: FrostDeck
+directories:
+  # Icon and tray pictures. The program reads them too, so they are packed as well.
+  buildResources: resources
+  output: dist
+# Only what the program needs to run.
+files:
+  - package.json
+  - LICENSE
+  - out/**
+  - resources/**
+  - native/winput/index.js
+  - native/winput/package.json
+  - native/winput/bin/**
+  - src/frost/fonts/OFL-*.txt
+  - '!**/*.map'
+  # The C source of the database, needed only to build it
+  - '!node_modules/better-sqlite3/{deps,src}/**'
+asarUnpack:
+  - resources/**
+  - native/winput/**
+win:
+  executableName: FrostDeck
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  installerHeaderIcon: resources/icon.ico

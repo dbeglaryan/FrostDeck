@@ -1,0 +1,11 @@
+{
+  "name": "winput",
+  "version": "1.0.0",
+  "description": "FrostDeck native Windows input addon",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "build": "node-gyp rebuild"
+  },
+  "gypfile": true
+}

@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # FrostDeck runs on Windows only, so everything is checked there.
+  check:
+    name: Check, test and build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Check that nobody edited the shared look
+        run: npm run check:look
+      - name: Make the Windows installer
+        run: npm run dist
+      - name: Check that the build is complete
+        run: npm run check:build
+      # The database module fits either Electron or Node, so the tests come last.
+      - name: Tests
+        run: |
+          npm run rebuild:node
+          npm test

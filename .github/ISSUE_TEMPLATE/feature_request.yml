@@ -1,0 +1,45 @@
+name: Feature Request
+description: Suggest an improvement or new capability
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Check existing issues and discussions first."
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      placeholder: "I always have to ... / There is no way to ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution you would like
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      placeholder: "Any workarounds you have tried."
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Feature area
+      options:
+        - Tiles
+        - Workflows
+        - Snippets
+        - Macros
+        - Integrations
+        - Performance
+        - Command line and MCP
+        - Accessibility
+        - Other
+    validations:
+      required: true

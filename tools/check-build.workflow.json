@@ -1,0 +1,8 @@
+{
+  "name": "Check the build",
+  "nodes": [
+    { "id": "start", "type": "manual-trigger", "config": {}, "position": { "x": 0, "y": 0 } },
+    { "id": "loud", "type": "transform-data", "config": { "operation": "uppercase", "expression": "FrostDeck" }, "position": { "x": 260, "y": 0 } }
+  ],
+  "edges": [{ "id": "e1", "source": "start", "target": "loud" }]
+}

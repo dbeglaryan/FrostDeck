@@ -1,0 +1,372 @@
+/* FrostDeck styles.
+   The look comes from ../frost: colours, sizes, fonts and the fr- parts. Do not edit that folder.
+   This file holds only what the shared parts do not have. */
+
+@import "../frost/frost-tailwind.css";
+@import "tailwindcss";
+@import "../frost/frost-tokens.css";
+@import "../frost/frost.css";
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+#root {
+  isolation: isolate;
+}
+
+@layer components {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Plain fields that do not use fr-field get the same focus outline. */
+  :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']), textarea, select).border:focus-visible,
+  .deck-field:has(input:focus) {
+    outline: 2px solid var(--fr-accent);
+    outline-offset: -1px;
+    border-color: var(--fr-accent);
+  }
+
+  input:is([type='checkbox'], [type='radio'], [type='range']) {
+    accent-color: var(--fr-accent);
+  }
+
+  select option {
+    background: var(--fr-over);
+    color: var(--fr-text);
+  }
+
+  /* ---------- window ---------- */
+
+  .deck-app {
+    height: calc(100dvh - 1.75rem);
+  }
+
+  .deck-app > .fr-brand,
+  .deck-app > .fr-top {
+    -webkit-app-region: drag;
+  }
+
+  .deck-app > .fr-top > * {
+    -webkit-app-region: no-drag;
+  }
+
+  /* Windows draws its own minimize, maximize and close buttons over the end of the top bar. */
+  .deck-app > .fr-top {
+    padding-inline-end: calc(100vw - env(titlebar-area-width, 100vw) + var(--fr-space-3));
+  }
+
+  .deck-app > .fr-side {
+    overflow: hidden auto;
+  }
+
+  .deck-app .fr-nav-link {
+    min-height: 2.125rem;
+  }
+
+  .deck-app:not(.fr-app-rail) .fr-nav-title {
+    padding-top: var(--fr-space-2);
+  }
+
+  .deck-app[data-side='right'] {
+    grid-template-columns: minmax(0, 1fr) auto var(--fr-width-side);
+  }
+
+  .deck-app.fr-app-rail[data-side='right'] {
+    grid-template-columns: minmax(0, 1fr) auto var(--fr-width-rail);
+  }
+
+  .deck-app[data-side='right'] > .fr-brand {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+
+  .deck-app[data-side='right'] > .fr-top {
+    grid-area: 1 / 1 / auto / -1;
+    margin-inline-start: var(--fr-width-side);
+    padding-inline-start: 0;
+  }
+
+  .deck-app[data-side='right'] > .fr-side {
+    grid-area: 2 / 3;
+  }
+
+  .deck-app[data-side='right'] > .fr-work {
+    grid-area: 2 / 1 / auto / 3;
+  }
+
+  /* Zoomed in, or in a small window: the menu stays at the side, as icons that scroll.
+     The shared bar at the bottom has room for five places, and FrostDeck has more. */
+  @media screen and (max-width: 47.5em) {
+    .deck-app.deck-app {
+      grid-template: 3.25rem minmax(0, 1fr) / var(--fr-width-rail) minmax(0, 1fr);
+      height: calc(100dvh - 1.75rem);
+      min-height: 0;
+    }
+
+    .deck-app.deck-app > .fr-brand {
+      grid-area: 1 / 1;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .deck-app.deck-app > .fr-brand > :not(.fr-mark) {
+      display: none;
+    }
+
+    .deck-app.deck-app > .fr-top {
+      grid-area: 1 / 2;
+      justify-content: flex-start;
+      margin: 0;
+    }
+
+    .deck-app.deck-app > .fr-top > .fr-field {
+      flex: 0 1 18rem;
+      min-width: 0;
+    }
+
+    .deck-app.deck-app > .fr-side {
+      grid-area: 2 / 1;
+      flex-direction: column;
+      padding: 6px;
+      border-top: 0;
+    }
+
+    .deck-app.deck-app > .fr-side > .fr-nav {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .deck-app.deck-app .fr-nav-link {
+      flex: none;
+      min-width: 0;
+      min-height: 2.125rem;
+    }
+
+    .deck-app.deck-app > .fr-work {
+      grid-area: 2 / 2;
+      overflow: hidden;
+    }
+  }
+
+  .deck-status {
+    display: flex;
+    align-items: center;
+    gap: var(--fr-space-4);
+    height: 1.75rem;
+    padding-inline: 18px;
+    border-top: 1px solid var(--fr-line);
+    background: var(--fr-shell);
+    color: var(--fr-text-3);
+    font-size: var(--fr-text-size-small);
+    line-height: var(--fr-line-small);
+  }
+
+  /* ---------- on top: defaults that a class on the element can change ---------- */
+
+  .deck-dialog {
+    width: 100%;
+    max-width: 32rem;
+    padding: 1.5rem;
+  }
+
+  .deck-popover {
+    z-index: var(--fr-layer-dialog);
+    width: 18rem;
+    padding: 1rem;
+    border: 1px solid var(--fr-edge);
+    border-radius: var(--fr-corner-control);
+    outline: none;
+    background: var(--fr-over);
+    color: var(--fr-text);
+    box-shadow: var(--fr-shadow) var(--fr-shade);
+  }
+
+  /* ---------- a step on the canvas ----------
+     React Flow places the step, so it is not a button like fr-step, but it looks the same. */
+
+  .deck-step {
+    position: relative;
+    width: 260px;
+    padding: 10px 14px;
+    border: 1px solid var(--fr-edge);
+    border-radius: var(--fr-corner-panel);
+    background: linear-gradient(155deg, var(--fr-haze), var(--fr-haze-end) 70%) var(--fr-frost);
+    color: var(--fr-text);
+    transition: border-color var(--fr-time-fast);
+  }
+
+  .deck-step:hover {
+    border-color: var(--fr-control);
+  }
+
+  .deck-step[data-selected='true'] {
+    border-color: var(--fr-control);
+    border-top-left-radius: calc(var(--fr-corner-sweep) * 2 / 3);
+    padding-inline-start: 22px;
+    background: var(--fr-clear);
+  }
+
+  @supports (mask-composite: exclude) {
+    .deck-step[data-selected='true'] {
+      border-color: transparent;
+    }
+
+    .deck-step[data-selected='true']::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      padding: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(128deg, var(--fr-lit), var(--fr-control) 30%, var(--fr-edge) 62%);
+      mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0);
+    }
+  }
+
+  .deck-step[data-status='running'] {
+    border-color: var(--fr-accent);
+  }
+
+  .deck-step[data-status='error'] {
+    border-color: var(--fr-danger);
+  }
+
+  .deck-step:is([data-status='running'], [data-status='error'])::after {
+    display: none;
+  }
+
+  .deck-step[data-disabled='true'] {
+    border-style: dashed;
+    color: var(--fr-text-3);
+  }
+
+  /* ---------- a tile on the dashboard ---------- */
+
+  .deck-tile {
+    border: 1px solid var(--fr-edge);
+    border-radius: var(--fr-corner-panel);
+    background: linear-gradient(155deg, var(--fr-haze), var(--fr-haze-end) 70%) var(--fr-frost);
+    overflow: hidden;
+    transition: border-color var(--fr-time-fast);
+  }
+
+  .deck-tile.cursor-pointer:hover {
+    border-color: var(--fr-control);
+    background: linear-gradient(var(--fr-hover), var(--fr-hover)), var(--fr-frost);
+  }
+
+  .deck-tile.cursor-pointer:active {
+    background: linear-gradient(var(--fr-press), var(--fr-press)), var(--fr-frost);
+  }
+
+  .deck-tile[data-selected] {
+    border-color: var(--fr-control);
+    background: var(--fr-clear);
+  }
+
+  .deck-tile[data-status='running'] {
+    border-color: var(--fr-accent);
+  }
+
+  .deck-tile[data-status='error'] {
+    border-color: var(--fr-danger);
+  }
+
+  .status-pip {
+    display: inline-block;
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+}
+
+/* The lit edge is drawn on the border, so a dialog that hides what overflows must keep it. */
+.fr-dialog.overflow-hidden {
+  overflow: clip;
+  overflow-clip-margin: border-box;
+}
+
+/* A dialog that scrolls as a whole has a plain edge, because the lit one would scroll away. */
+.fr-dialog.overflow-y-auto {
+  overflow: hidden auto;
+  border-color: var(--fr-control);
+}
+
+.fr-dialog.overflow-y-auto::after {
+  display: none;
+}
+
+/* React Flow has its own style sheet outside any layer, so these are outside a layer too. */
+.react-flow__handle.deck-port {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--fr-control);
+  border-radius: 50%;
+  background: var(--fr-clear);
+  transition: background-color var(--fr-time-fast), border-color var(--fr-time-fast);
+}
+
+/* 10 to look at, 24 to hit */
+.react-flow__handle.deck-port::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+.react-flow__handle.deck-port:hover {
+  border-color: var(--fr-text);
+  background: var(--fr-text);
+}
+
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-node-boxshadow-selected: none;
+  --xy-controls-button-background-color: var(--fr-over);
+  --xy-controls-button-background-color-hover: var(--fr-press);
+  --xy-controls-button-color: var(--fr-text-2);
+  --xy-controls-button-color-hover: var(--fr-text);
+  --xy-controls-button-border-color: var(--fr-line);
+  --xy-edge-stroke-selected: var(--fr-text);
+  --xy-selection-background-color: var(--fr-hover);
+  --xy-selection-border: 1px solid var(--fr-control);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-reduce-transparency='true'] {
+  --fr-scrim: var(--fr-scrim-solid);
+}
+
+:root[data-reduce-transparency='true'] .fr-scrim {
+  backdrop-filter: none;
+}
+
+/* Settings, High contrast: the same step the system setting for more contrast takes. */
+:root[data-contrast='more'] {
+  --fr-line: color-mix(in srgb, var(--fr-text) 45%, transparent);
+  --fr-edge: color-mix(in srgb, var(--fr-text) 45%, transparent);
+  --fr-control: var(--fr-text);
+  --fr-lit: var(--fr-text);
+  --fr-text-2: var(--fr-text);
+  --fr-text-3: var(--fr-text);
+  --fr-focus: var(--fr-text);
+}

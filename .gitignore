@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+out/
+dist/
+*.tsbuildinfo
+native/*/build/
+
+# Tools on your own computer
+.claude/
+.vscode/
+.idea/
+
+# Left over from running and testing
+artifacts/
+test-results/
+*.log
+eng.traineddata
+
+# Never commit keys
+.env
+.env.*
+*.local
