@@ -1,5 +1,7 @@
 publish:
   provider: github
+  owner: dbeglaryan
+  repo: FrostDeck
   releaseType: draft
 
 appId: com.frostdeck.app

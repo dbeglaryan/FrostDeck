@@ -142,7 +142,7 @@ export async function executeWebScrape(
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'FrostDeck/1.0 (+https://github.com/dbeglaryan/frostdeck)',
+        'User-Agent': 'FrostDeck/1.0 (+https://github.com/dbeglaryan/FrostDeck)',
         Accept: returnFormat === 'json' ? 'application/json' : 'text/html,text/plain,*/*',
       },
     })

@@ -11,8 +11,8 @@ Thanks for your help. Here is how to get from zero to a pull request.
 ## Start
 
 ```sh
-git clone https://github.com/dbeglaryan/frostdeck.git
-cd frostdeck
+git clone https://github.com/dbeglaryan/FrostDeck.git
+cd FrostDeck
 npm install
 npm run dev
 ```
@@ -46,4 +46,4 @@ to `native/winput/bin/win32-x64-132/`.
 
 ## Questions
 
-Open an issue on [GitHub](https://github.com/dbeglaryan/frostdeck/issues).
+Open an issue on [GitHub](https://github.com/dbeglaryan/FrostDeck/issues).

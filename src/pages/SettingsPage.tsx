@@ -992,7 +992,7 @@ export default function SettingsPage() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => window.open('https://github.com/dbeglaryan/frostdeck', '_blank')}
+                onClick={() => window.open('https://github.com/dbeglaryan/FrostDeck', '_blank')}
                 className="gap-1"
               >
                 <Github className="w-3.5 h-3.5" />
@@ -1001,7 +1001,7 @@ export default function SettingsPage() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => window.open('https://github.com/dbeglaryan/frostdeck#readme', '_blank')}
+                onClick={() => window.open('https://github.com/dbeglaryan/FrostDeck#readme', '_blank')}
                 className="gap-1"
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -1010,7 +1010,7 @@ export default function SettingsPage() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => window.open('https://github.com/dbeglaryan/frostdeck/issues/new', '_blank')}
+                onClick={() => window.open('https://github.com/dbeglaryan/FrostDeck/issues/new', '_blank')}
                 className="gap-1"
               >
                 <Bug className="w-3.5 h-3.5" />

@@ -1,130 +1,117 @@
-<p align="center">
-  <img src="docs/images/logo.png" width="96" alt="">
-</p>
-<h1 align="center">FrostDeck</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/logo-on-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-on-dark.svg">
+    <img src="docs/images/logo-on-dark.svg" width="320" alt="FrostDeck">
+  </picture>
+</h1>
+
 <p align="center">Open programs, run scripts and automate your work from one place, on your own Windows computer.</p>
 
-![FrostDeck with a workflow that sorts new orders: five steps joined by lines, and a button to run them](docs/images/workflow.png)
+<p align="center">
+  <a href="https://github.com/dbeglaryan/FrostDeck/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/dbeglaryan/FrostDeck/ci.yml?branch=main&style=flat&label=CI&color=0B62B0" alt="CI"></a>
+  <a href="https://github.com/dbeglaryan/FrostDeck/releases"><img src="https://img.shields.io/github/v/release/dbeglaryan/FrostDeck?include_prereleases&style=flat&label=release&color=0B62B0" alt="Release"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/Windows-10%20and%2011-0B62B0?style=flat" alt="Windows 10 and 11"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0B62B0?style=flat" alt="MIT license"></a>
+</p>
 
-FrostDeck is two things in one window:
+<p align="center">
+  <a href="https://github.com/dbeglaryan/FrostDeck/releases">Download</a> &nbsp;·&nbsp;
+  <a href="#what-it-does">What it does</a> &nbsp;·&nbsp;
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="docs/USAGE.md">Guide</a>
+</p>
 
-- **A launcher.** Tiles that open programs, folders and pages, run scripts, or start a workflow. `Ctrl+K` finds anything.
-- **A workflow editor.** Steps joined by lines on a canvas, with if/else, loops, retries and parallel paths.
+<p align="center">
+  <img src="docs/images/workflow.png" alt="The workflow editor of FrostDeck. A workflow reads new orders, checks if there are any, saves a packing list and shows a message. Every step that ran says Done.">
+</p>
 
-There is no account, and nobody counts what you do. This is a beta: expect rough edges, and
-[tell us](https://github.com/dbeglaryan/frostdeck/issues) what breaks.
-
-![The dashboard of FrostDeck with tiles for programs, pages and a workflow](docs/images/dashboard.png)
+FrostDeck is a launcher and a workflow editor in one window. There is no account, and nobody counts what you do. This is a beta: expect rough edges, and [tell us](https://github.com/dbeglaryan/FrostDeck/issues) what breaks.
 
 ## What it does
 
-- **More than 160 steps**: files, programs and windows, mouse and keyboard, text and data, web requests, e-mail, SQLite,
-  Docker, SSH, Slack, Discord, Telegram, Teams, GitHub, Notion, Google Sheets, S3, and AI models from OpenAI, Anthropic
-  or Ollama on your own computer.
-- **Runs when you want**: by hand, from a tile, at set times with the Scheduler, when you copy something, or when another
-  program calls a webhook.
-- **Says the truth**: a workflow counts as done only when every step that ran did its work.
-- **Macros**: record the mouse and the keyboard and play it back, also once for each row of a table.
-- **A command line and an MCP server**, so scripts and AI agents can write, check and run workflows.
+### Puts your day on one page
+
+Tiles open programs, folders and pages, run a script or start a workflow. Clocks, notes and other widgets sit beside them.
+
+<img src="docs/images/dashboard.png" alt="The dashboard with a clock, notes and tiles for programs, a folder, web pages, a script and workflows">
+
+### Finds anything with Ctrl+K
+
+Type a few letters to open a tile, a workflow, a macro or a page, without the mouse.
+
+<img src="docs/images/search.png" alt="The search window. The words back up find a workflow and a tile.">
+
+### Joins more than 160 steps
+
+Files, programs, mouse and keyboard, web requests, e-mail, Slack, GitHub, SQLite and AI models. Join them with lines, and add if/else, loops, retries and parallel paths. A workflow counts as done only when every step that ran did its work.
+
+<img src="docs/images/steps.png" alt="The list of steps, searched for the word send, beside a workflow with three steps">
+
+### Works on a schedule
+
+Run a tile or a workflow every day, every Monday or at any time you set. Copied text or a webhook can start a workflow too.
+
+<img src="docs/images/scheduler.png" alt="The Scheduler page with four schedules and a calendar of the month">
+
+### Keeps your keys out of your workflows
+
+Save a password or a key once on the Secrets page, where Windows encrypts it for your user account. In a step you write only its name: `{{secrets.NAME}}`.
+
+<img src="docs/images/secrets.png" alt="The Secrets page with four saved keys. The values are hidden.">
+
+There is more: [macros, a history of what ran, a command line and an MCP server for AI agents](docs/USAGE.md).
 
 ## Install
 
 You need Windows 10 or 11, 64-bit.
 
-1. Get `frostdeck-...-setup.exe` from the [releases](https://github.com/dbeglaryan/frostdeck/releases).
-2. Start it. The installer is not signed yet, so Windows may show a blue warning. Choose **More info**, then **Run anyway**.
+1. Download `frostdeck-0.9.0-beta-setup.exe` from the [releases](https://github.com/dbeglaryan/FrostDeck/releases).
+2. Start it. The installer is **not signed yet**, so Windows may show a blue warning. Choose **More info**, then **Run anyway**.
 3. FrostDeck installs for your Windows user and starts.
 
-The closed window stays in the tray, next to the clock. To stop FrostDeck, right-click the icon there and choose **Quit**.
+When you close the window, FrostDeck stays in the tray next to the clock. To stop it, right-click the icon there and choose **Quit**.
 
-## Passwords and keys
+## Good to know
 
-> **Careful:** what you type straight into a step is stored as **plain text** in the database of FrostDeck, and it goes
-> into the file when you export the workflow.
+> [!WARNING]
+> What you type straight into a step is stored as **plain text**, and it goes into the file when you export the workflow. Put every password, token and key on the **Secrets** page.
 
-Put every password, token and key on the **Secrets** page. Windows encrypts it for your user account. In a step write
-`{{secrets.NAME}}` instead of the value. An exported workflow then has only the name.
+- **Look before you run.** A workflow can run programs with your rights and use any of your secrets. Read a workflow from somebody else first.
+- **Secrets export is not encrypted.** Export on the Secrets page writes a file that anyone can read.
+- **It updates itself.** FrostDeck asks GitHub for a new version after it starts and every 6 hours, downloads it, and installs it when you quit. [All it sends to the internet](docs/USAGE.md#what-goes-to-the-internet).
+- **Your data stays when you uninstall.** It is in `%APPDATA%\FrostDeck`.
 
-- Export on the Secrets page writes a file that is **not** encrypted.
-- Any workflow can use any secret, and a workflow can run programs. Look at a workflow from somebody else before you run it.
-
-[SECURITY.md](SECURITY.md) has the details, and how to report a problem in private.
-
-## What goes to the internet
-
-- FrostDeck asks GitHub for a new version after it starts and every 6 hours. It downloads the new version and installs it
-  when you quit.
-- Reading text from the screen downloads its language file the first time.
-- Everything else goes out only from tiles, widgets and steps that you make. The weather widget asks wttr.in.
-
-Your data is in `%APPDATA%\FrostDeck`. Uninstalling does not delete it.
-
-## What does not work yet
+### What does not work yet
 
 - A workflow cannot start from a hotkey or when a file changes. A tile, a schedule or a webhook can start it.
 - The webhook server does not start by itself after you restart FrostDeck. Press **Start** on the Webhooks page.
 - A schedule that was due while FrostDeck was closed is not made up for.
-- The command line can not run steps that need a window.
+- The command line cannot run steps that need a window, and for now it needs the source code.
 
-## Command line and AI agents
+<details>
+<summary><b>Build it yourself</b></summary>
 
-Both use the same steps and the same engine as the program. For now they need the source code, see below.
-
-```bash
-node ./bin/frostdeck.mjs nodes --json                   # every step
-node ./bin/frostdeck.mjs nodes http-request --json      # one step, with an example
-node ./bin/frostdeck.mjs validate workflow.json --json  # every mistake at once
-node ./bin/frostdeck.mjs create workflow.json --json    # save it
-node ./bin/frostdeck.mjs run wf_ab12 --json             # run it
-```
-
-For an [MCP](https://modelcontextprotocol.io) client:
-
-```json
-{ "mcpServers": { "frostdeck": { "command": "node", "args": ["C:/path/to/frostdeck/bin/frostdeck-mcp.mjs"] } } }
-```
-
-A workflow is a small JSON file:
-
-```json
-{
-  "name": "Check the shop",
-  "nodes": [
-    { "id": "start", "type": "manual-trigger", "config": {}, "position": { "x": 0, "y": 0 } },
-    { "id": "shop", "type": "http-request",
-      "config": { "url": "https://example.com", "method": "GET" }, "position": { "x": 260, "y": 0 } }
-  ],
-  "edges": [{ "id": "e1", "source": "start", "target": "shop" }]
-}
-```
-
-More in [docs/CLI.md](docs/CLI.md), [docs/MCP.md](docs/MCP.md) and [AGENTS.md](AGENTS.md).
-
-### Decisions instead of text
-
-Most AI steps give back text that you have to take apart. The step **Jev Decision** asks
-[TypeSafe's Jev](https://typesafe.ai) typed questions and gets back a choice, a yes or no with a probability, or a score.
-The next step can use it as `{{stepId.decisions.key}}`. It needs a key from TypeSafe.
-
-## Build it yourself
+<br>
 
 You need Node.js 22.12 or later.
 
 ```bash
-git clone https://github.com/dbeglaryan/frostdeck.git
-cd frostdeck
+git clone https://github.com/dbeglaryan/FrostDeck.git
+cd FrostDeck
 npm install
 npm run dev     # start it, with changes shown at once
 npm run dist    # make the installer in dist/
 ```
 
-If the database module complains about `NODE_MODULE_VERSION`, it was built for the other runtime:
-`npm run rebuild:electron` for the program, `npm run rebuild:node` for the tests.
+If the database module complains about `NODE_MODULE_VERSION`, it was built for the other runtime: `npm run rebuild:electron` for the program, `npm run rebuild:node` for the tests.
 
-It is made with Electron, React, TypeScript, Tailwind CSS, xyflow and SQLite. [CONTRIBUTING.md](CONTRIBUTING.md) says how to
-help, [docs/CONTRIBUTING_NODES.md](docs/CONTRIBUTING_NODES.md) how to add a step.
+FrostDeck is made with Electron, React, TypeScript, Tailwind CSS, xyflow and SQLite.
 
-## License
+</details>
 
-[MIT](LICENSE) © 2026 dbeglaryan. The fonts Figtree and Geist Mono are under the
-[SIL Open Font License](src/frost/fonts), and the icons come from [Lucide](https://lucide.dev) (ISC).
+## Help, security and license
+
+- **Contributing**: [CONTRIBUTING.md](CONTRIBUTING.md) says how to help, and [this guide](docs/CONTRIBUTING_NODES.md) how to add a step.
+- **Security**: [SECURITY.md](SECURITY.md) says how to report a problem in private.
+- **License**: [MIT](LICENSE) © 2026 dbeglaryan. The fonts Figtree and Geist Mono are under the [SIL Open Font License](src/frost/fonts), the icons come from [Lucide](https://lucide.dev) (ISC).
