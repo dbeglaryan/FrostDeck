@@ -203,7 +203,9 @@ export async function executeZipFiles(
   }
 
   return new Promise((resolve, reject) => {
-    const child = spawn('powershell', ['-NoProfile', '-NonInteractive', '-Command', psCommand], {
+    // Without Stop, PowerShell can print an error and still end as if all went well.
+    const script = `$ErrorActionPreference = 'Stop'; ${psCommand}`
+    const child = spawn('powershell', ['-NoProfile', '-NonInteractive', '-Command', script], {
       shell: false,
       windowsHide: true,
       timeout: DEFAULT_NODE_TIMEOUT_MS,

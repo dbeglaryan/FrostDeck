@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'fs/promises'
 import * as os from 'os'
 import * as path from 'path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { dropPowerShell7Modules } from '../../utils/powershell'
 import {
   executeDeleteFile,
   executeDownloadFile,
@@ -142,5 +143,21 @@ describe('file executor', () => {
     await executeZipFiles({ files: path.join(dir, name), outputPath: path.join(dir, 'out.zip') })
     await executeZipFiles({ action: 'extract', files: path.join(dir, 'out.zip'), outputPath: path.join(dir, 'back') })
     await expect(readFile(path.join(dir, 'back', name), 'utf-8')).resolves.toBe('hello')
+  })
+
+  it.runIf(process.platform === 'win32')('zip-files fails when the archive cannot be read', { timeout: 30_000 }, async () => {
+    const dir = await makeTempDir()
+    await writeFile(path.join(dir, 'broken.zip'), 'this is not an archive')
+    await expect(executeZipFiles({ action: 'extract', files: path.join(dir, 'broken.zip'), outputPath: path.join(dir, 'back') }))
+      .rejects.toThrow('Zip files failed')
+  })
+
+  it('forgets the modules of PowerShell 7, and leaves any other module path alone', () => {
+    const seven = { PSModulePath: 'C:\\Program Files\\PowerShell\\7\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules' }
+    dropPowerShell7Modules(seven)
+    expect(seven).toEqual({})
+    const own = { PSModulePath: 'D:\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules' }
+    dropPowerShell7Modules(own)
+    expect(Object.keys(own)).toEqual(['PSModulePath'])
   })
 })
