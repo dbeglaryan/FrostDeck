@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/workflow.png" alt="The workflow editor of FrostDeck. A workflow reads new orders, checks if there are any, saves a packing list and shows a message. Every step that ran says Done.">
+  <img src="docs/images/workflow.png" alt="The workflow editor of FrostDeck. A workflow reads new orders and checks if there are any. Then it saves a packing list, keeps a copy and shows a message. Every step that ran says Done.">
 </p>
 
 FrostDeck is a launcher and a workflow editor in one window. There is no account, and nobody counts what you do. This is a beta: expect rough edges, and [tell us](https://github.com/dbeglaryan/FrostDeck/issues) what breaks.
@@ -46,19 +46,19 @@ Type a few letters to open a tile, a workflow, a macro or a page, without the mo
 
 Files, programs, mouse and keyboard, web requests, e-mail, Slack, GitHub, SQLite and AI models. Join them with lines, and add if/else, loops, retries and parallel paths. A workflow counts as done only when every step that ran did its work.
 
-<img src="docs/images/steps.png" alt="The list of steps, searched for the word send, beside a workflow with three steps">
+<img src="docs/images/steps.png" alt="The list of steps, searched for the word send, beside a workflow that tells the team, writes a list and thanks the customer when an order comes in">
 
 ### Works on a schedule
 
 Run a tile or a workflow every day, every Monday or at any time you set. Copied text or a webhook can start a workflow too.
 
-<img src="docs/images/scheduler.png" alt="The Scheduler page with four schedules and a calendar of the month">
+<img src="docs/images/scheduler.png" alt="The Scheduler page with five schedules, for workflows and a tile, and a calendar of the month">
 
 ### Keeps your keys out of your workflows
 
 Save a password or a key once on the Secrets page, where Windows encrypts it for your user account. In a step you write only its name: `{{secrets.NAME}}`.
 
-<img src="docs/images/secrets.png" alt="The Secrets page with four saved keys. The values are hidden.">
+<img src="docs/images/secrets.png" alt="The Secrets page with six saved keys. The values are hidden.">
 
 There is more: [macros, a history of what ran, a command line and an MCP server for AI agents](docs/USAGE.md).
 
@@ -84,7 +84,7 @@ When you close the window, FrostDeck stays in the tray next to the clock. To sto
 
 ### What does not work yet
 
-- A workflow cannot start from a hotkey or when a file changes. A tile, a schedule or a webhook can start it.
+- A workflow cannot start from a hotkey or when a file changes. A tile, a schedule, copied text or a webhook can start it.
 - The webhook server does not start by itself after you restart FrostDeck. Press **Start** on the Webhooks page.
 - A schedule that was due while FrostDeck was closed is not made up for.
 - The command line cannot run steps that need a window, and for now it needs the source code.
