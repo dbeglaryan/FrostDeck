@@ -1542,7 +1542,7 @@ export const nodeDefinitions: NodeDefinition[] = [
     icon: 'FileSpreadsheet',
     inputs: [defaultInput],
     outputs: [defaultOutput],
-    defaultConfig: { data: '', filePath: '', delimiter: ',', includeHeaders: true },
+    defaultConfig: { input: '', outputPath: '', delimiter: ',', includeHeaders: true },
     outputSchema: [
       { key: 'content', type: 'string', description: 'Generated CSV content' },
       { key: 'rowCount', type: 'number', description: 'Number of rows written' },

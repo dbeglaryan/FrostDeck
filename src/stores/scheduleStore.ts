@@ -25,9 +25,24 @@ export function cronToHuman(cron: string): string {
 
   const [minute, hour, dayOfMonth, month, dayOfWeek] = parts
 
+  const everyDay = dayOfMonth === '*' && month === '*' && dayOfWeek === '*'
+  const isNumber = (part: string) => /^\d+$/.test(part)
+  /** The n of a part like "*\/n", when the steps divide the whole evenly. */
+  const step = (part: string, whole: number) => {
+    const n = Number(/^\*\/(\d+)$/.exec(part)?.[1])
+    return n > 1 && whole % n === 0 ? n : 0
+  }
+
   // Common patterns
-  if (minute === '*' && hour === '*') return 'Every minute'
-  if (hour === '*' && minute !== '*') return `Every hour at :${minute.padStart(2, '0')}`
+  if (everyDay && minute === '*' && hour === '*') return 'Every minute'
+  if (everyDay && hour === '*' && step(minute, 60)) return `Every ${step(minute, 60)} minutes`
+  if (everyDay && hour === '*' && isNumber(minute)) return `Every hour at :${minute.padStart(2, '0')}`
+  if (everyDay && minute === '0' && step(hour, 24)) return `Every ${step(hour, 24)} hours`
+
+  // Anything else needs one exact time and at most one day. Otherwise the expression itself is clearer.
+  if (!isNumber(minute) || !isNumber(hour)) return cron
+  if (dayOfMonth !== '*' && !isNumber(dayOfMonth)) return cron
+  if (dayOfWeek !== '*' && !/^[0-7]$/.test(dayOfWeek)) return cron
 
   // Daily at specific time
   if (dayOfMonth === '*' && month === '*' && dayOfWeek === '*' && minute !== '*' && hour !== '*') {
@@ -42,7 +57,7 @@ export function cronToHuman(cron: string): string {
   if (dayOfMonth === '*' && month === '*' && dayOfWeek !== '*' && minute !== '*' && hour !== '*') {
     const days: Record<string, string> = {
       '0': 'Sunday', '1': 'Monday', '2': 'Tuesday', '3': 'Wednesday',
-      '4': 'Thursday', '5': 'Friday', '6': 'Saturday',
+      '4': 'Thursday', '5': 'Friday', '6': 'Saturday', '7': 'Sunday',
     }
     const h = parseInt(hour, 10)
     const m = minute.padStart(2, '0')
